@@ -111,7 +111,21 @@ export async function POST(request: Request) {
     res.cookies.delete(ADMIN_COOKIE_NAME);
     return res;
   } catch (err) {
+    const msg = err instanceof Error ? err.message : "";
     console.error("Signup error:", err);
+    if (msg.includes("EROFS") || msg.includes("read-only")) {
+      return NextResponse.json(
+        { error: "Database is not configured on the server yet (missing SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY)." },
+        { status: 500 }
+      );
+    }
+    if (msg.includes("Supabase writeDb failed")) {
+      const code = msg.match(/\((\d{3})\)/)?.[1] || "DB";
+      return NextResponse.json(
+        { error: `Could not save account to database (Supabase HTTP ${code}). Check your table & key.` },
+        { status: 500 }
+      );
+    }
     return NextResponse.json({ error: "Could not create account." }, { status: 500 });
   }
 }

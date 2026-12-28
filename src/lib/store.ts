@@ -265,10 +265,20 @@ const DEFAULT_DB: AskmeDb = {
   },
 };
 
-const SUPABASE_URL = (process.env.SUPABASE_URL || "").replace(/\/$/, "");
-const SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
-const USE_SUPABASE = Boolean(SUPABASE_URL && SUPABASE_SERVICE_KEY);
 const SUPABASE_STATE_ID = "primary";
+
+function getSupabaseConfig() {
+  const url = (process.env.SUPABASE_URL || "").trim().replace(/\/$/, "");
+  const key = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
+  const headers: Record<string, string> = {
+    apikey: key,
+  };
+  // Legacy service_role keys are JWTs (eyJ...); new sb_secret_ keys must NOT be sent as Bearer JWTs.
+  if (key && !key.startsWith("sb_")) {
+    headers.Authorization = `Bearer ${key}`;
+  }
+  return { url, key, enabled: Boolean(url && key), headers };
+}
 
 function normalizeDb(parsed: Partial<AskmeDb>): AskmeDb {
   return {
@@ -296,15 +306,13 @@ function normalizeDb(parsed: Partial<AskmeDb>): AskmeDb {
 }
 
 export async function readDb(): Promise<AskmeDb> {
-  if (USE_SUPABASE) {
+  const sb = getSupabaseConfig();
+  if (sb.enabled) {
     try {
       const res = await fetch(
-        `${SUPABASE_URL}/rest/v1/askme_state?id=eq.${SUPABASE_STATE_ID}&select=data`,
+        `${sb.url}/rest/v1/askme_state?id=eq.${SUPABASE_STATE_ID}&select=data`,
         {
-          headers: {
-            apikey: SUPABASE_SERVICE_KEY,
-            Authorization: `Bearer ${SUPABASE_SERVICE_KEY}`,
-          },
+          headers: sb.headers,
           cache: "no-store",
         }
       );
@@ -316,9 +324,12 @@ export async function readDb(): Promise<AskmeDb> {
         const initial = structuredClone(DEFAULT_DB);
         await writeDb(initial);
         return initial;
+      } else {
+        const body = await res.text().catch(() => "");
+        console.error(`Supabase readDb failed (${res.status}):`, body);
       }
-    } catch {
-      // Fall through to default if Supabase unreachable
+    } catch (err) {
+      console.error("Supabase readDb exception:", err);
     }
     return structuredClone(DEFAULT_DB);
   }
@@ -338,12 +349,12 @@ export async function readDb(): Promise<AskmeDb> {
 }
 
 export async function writeDb(db: AskmeDb): Promise<void> {
-  if (USE_SUPABASE) {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/askme_state`, {
+  const sb = getSupabaseConfig();
+  if (sb.enabled) {
+    const res = await fetch(`${sb.url}/rest/v1/askme_state`, {
       method: "POST",
       headers: {
-        apikey: SUPABASE_SERVICE_KEY,
-        Authorization: `Bearer ${SUPABASE_SERVICE_KEY}`,
+        ...sb.headers,
         "Content-Type": "application/json",
         Prefer: "resolution=merge-duplicates",
       },
@@ -354,7 +365,9 @@ export async function writeDb(db: AskmeDb): Promise<void> {
       }),
     });
     if (!res.ok) {
-      throw new Error(`Supabase writeDb failed (${res.status})`);
+      const body = await res.text().catch(() => "");
+      console.error(`Supabase writeDb failed (${res.status}):`, body);
+      throw new Error(`Supabase writeDb failed (${res.status}): ${body}`);
     }
     return;
   }
