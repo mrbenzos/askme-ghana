@@ -2,10 +2,13 @@ import { NextResponse } from "next/server";
 import { getCurrentUserSession } from "@/lib/auth";
 import { readDb, writeDb } from "@/lib/store";
 
-const OPENMAIC_URL =
+const OPENMAIC_URL = (
   process.env.OPENMAIC_INTERNAL_URL ||
   process.env.OPENMAIC_URL ||
-  "http://127.0.0.1:3001";
+  "http://127.0.0.1:3001"
+)
+  .trim()
+  .replace(/\/+$/, "");
 
 async function checkAndConsumeAiQuota(): Promise<
   { allowed: true } | { allowed: false; status: number; message: string }

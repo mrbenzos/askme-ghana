@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-const OPENMAIC_URL = process.env.OPENMAIC_URL || "http://127.0.0.1:3001";
+const OPENMAIC_URL = (process.env.OPENMAIC_URL || "http://127.0.0.1:3001").trim().replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {
   async rewrites() {
