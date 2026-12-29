@@ -66,6 +66,8 @@ export async function proxyWithQuota(request: Request, upstreamPath: string) {
   const targetUrl = `${OPENMAIC_URL}${upstreamPath}${url.search}`;
   const headers = new Headers(request.headers);
   headers.delete("host");
+  headers.delete("content-length");
+  headers.delete("accept-encoding");
 
   const init: RequestInit = {
     method: request.method,
@@ -78,9 +80,13 @@ export async function proxyWithQuota(request: Request, upstreamPath: string) {
   }
 
   const upstream = await fetch(targetUrl, init);
+  const resHeaders = new Headers(upstream.headers);
+  resHeaders.delete("content-encoding");
+  resHeaders.delete("content-length");
+  resHeaders.delete("transfer-encoding");
   return new NextResponse(upstream.body, {
     status: upstream.status,
     statusText: upstream.statusText,
-    headers: upstream.headers,
+    headers: resHeaders,
   });
 }
