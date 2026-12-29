@@ -26,20 +26,40 @@ const nextConfig: NextConfig = {
         destination: `${OPENMAIC_URL}/classroom/:path*`,
       },
       {
+        source: "/workspace",
+        destination: `${OPENMAIC_URL}/workspace`,
+      },
+      {
         source: "/workspace/:path*",
         destination: `${OPENMAIC_URL}/workspace/:path*`,
+      },
+      {
+        source: "/workbench",
+        destination: `${OPENMAIC_URL}/workbench`,
       },
       {
         source: "/workbench/:path*",
         destination: `${OPENMAIC_URL}/workbench/:path*`,
       },
       {
+        source: "/pbl-v3",
+        destination: `${OPENMAIC_URL}/pbl-v3`,
+      },
+      {
         source: "/pbl-v3/:path*",
         destination: `${OPENMAIC_URL}/pbl-v3/:path*`,
       },
       {
+        source: "/project-workspace",
+        destination: `${OPENMAIC_URL}/project-workspace`,
+      },
+      {
         source: "/project-workspace/:path*",
         destination: `${OPENMAIC_URL}/project-workspace/:path*`,
+      },
+      {
+        source: "/generation-preview",
+        destination: `${OPENMAIC_URL}/generation-preview`,
       },
       {
         source: "/generation-preview/:path*",
@@ -64,6 +84,10 @@ const nextConfig: NextConfig = {
       {
         source: "/code-editor/:path*",
         destination: `${OPENMAIC_URL}/code-editor/:path*`,
+      },
+      {
+        source: "/guide-course",
+        destination: `${OPENMAIC_URL}/guide-course`,
       },
       {
         source: "/guide-course/:path*",
