@@ -230,7 +230,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4">
+        <div className="grid grid-cols-4 lg:grid-cols-8 gap-2.5 sm:gap-4">
           {SUBJECT_CIRCLES.map((sub) => {
             const active = selectedSubject === sub.id;
             return (
@@ -238,10 +238,10 @@ export default function HomePage() {
                 key={sub.id}
                 type="button"
                 onClick={() => setSelectedSubject(sub.id)}
-                className="flex flex-col items-center text-center gap-2 group cursor-pointer"
+                className="flex flex-col items-center text-center gap-1.5 sm:gap-2 group cursor-pointer"
               >
                 <div
-                  className={`w-16 h-16 rounded-full flex items-center justify-center transition shadow-sm border ${
+                  className={`w-12 h-12 sm:w-16 sm:h-16 rounded-full flex items-center justify-center transition shadow-sm border ${
                     active
                       ? "bg-[#0047AB] border-[#0047AB] shadow-blue-500/25 scale-105"
                       : "bg-white border-slate-200 group-hover:border-[#0052CC] group-hover:bg-blue-50/50"
@@ -251,13 +251,13 @@ export default function HomePage() {
                 </div>
                 <div>
                   <p
-                    className={`text-xs font-bold leading-tight ${
+                    className={`text-[11px] sm:text-xs font-bold leading-tight line-clamp-2 ${
                       active ? "text-[#0047AB]" : "text-slate-800"
                     }`}
                   >
                     {sub.id}
                   </p>
-                  <p className="text-[10px] text-slate-400 font-semibold">
+                  <p className="text-[9px] sm:text-[10px] text-slate-400 font-semibold">
                     {sub.short}
                   </p>
                 </div>

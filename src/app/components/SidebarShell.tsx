@@ -55,7 +55,7 @@ export default function SidebarShell({ children }: { children: React.ReactNode }
   }
 
   return (
-    <div className="min-h-screen flex flex-col pb-20 md:pb-0">
+    <div className="min-h-screen flex flex-col pb-28 md:pb-0">
       {/* Top App Bar */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
@@ -202,23 +202,23 @@ export default function SidebarShell({ children }: { children: React.ReactNode }
       {/* Main Content */}
       <div className="flex-1">{children}</div>
 
-      {/* Desktop Footer */}
-      <footer className="bg-white border-t border-slate-200 mt-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-wrap justify-between items-center gap-4 text-xs text-slate-500">
-          <div className="flex flex-wrap items-center gap-3">
+      {/* Footer */}
+      <footer className="bg-white border-t border-slate-200 mt-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col items-center text-center md:flex-row md:text-left justify-between gap-3 text-xs text-slate-500">
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-2.5 gap-y-1">
             <span className="font-bold text-[#0047AB]">ASKME Ghana</span>
             <span>&middot;</span>
             <span>UMaT, Tarkwa, Ghana</span>
-            <span>&middot;</span>
+            <span className="hidden sm:inline">&middot;</span>
             <a href="tel:+233538973984" className="text-[#0052CC] font-semibold hover:underline">
               +233 538973984
             </a>
-            <span>&middot;</span>
+            <span className="hidden sm:inline">&middot;</span>
             <a href="mailto:askmeghana111@gmail.com" className="hover:underline">
               askmeghana111@gmail.com
             </a>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-4">
             <Link href="/about" className="hover:text-[#0047AB]">About</Link>
             <Link href="/pricing" className="hover:text-[#0047AB]">Pricing &amp; FAQ</Link>
             <Link href="/contact" className="hover:text-[#0047AB]">Contact</Link>
@@ -228,7 +228,7 @@ export default function SidebarShell({ children }: { children: React.ReactNode }
       </footer>
 
       {/* Mobile App Bottom Navigation Bar (Matching Reference UI) */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 px-3 h-16 flex items-center justify-around shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 px-3 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] flex items-center justify-around shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
         <Link
           href="/"
           className={`flex flex-col items-center gap-0.5 text-[11px] font-semibold ${
