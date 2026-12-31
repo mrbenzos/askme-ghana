@@ -128,11 +128,11 @@ export default function ApplyPage() {
         <aside className="md:col-span-4 elearn-gradient text-white p-7 sm:p-8 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center">
+              <div className="w-11 h-11 rounded-xl overflow-hidden shrink-0 shadow-xs">
                 <img
-                  src="/images/Gemini_Generated_Image_t1u4lt1u4lt1u4lt-120x52.png"
-                  alt="ASKME"
-                  className="h-7 w-auto object-contain"
+                  src="/images/askme-ghana-logo.png"
+                  alt="ASKME Ghana"
+                  className="w-full h-full object-cover"
                 />
               </div>
               <div>

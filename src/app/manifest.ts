@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
       "Peer-to-peer learning platform, practice quizzes, and AI Classroom for UMaT students.",
     start_url: "/",
     display: "standalone",
-    background_color: "#FFFFFF",
+    background_color: "#0022CC",
     theme_color: "#0022CC",
     orientation: "portrait-primary",
     icons: [

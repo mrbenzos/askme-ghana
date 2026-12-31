@@ -72,10 +72,13 @@ export default function SidebarShell({ children }: { children: React.ReactNode }
             </button>
             <Link href="/" className="flex items-center gap-2.5">
               <img
-                src="/images/Gemini_Generated_Image_t1u4lt1u4lt1u4lt-120x52.png"
-                alt="ASKME"
-                className="h-9 w-auto"
+                src="/images/askme-ghana-logo.png"
+                alt="ASKME Ghana"
+                className="h-9 w-9 rounded-xl object-cover shadow-xs"
               />
+              <span className="font-extrabold text-sm sm:text-base tracking-tight text-slate-900">
+                ASKME
+              </span>
             </Link>
           </div>
 
@@ -145,11 +148,11 @@ export default function SidebarShell({ children }: { children: React.ReactNode }
             <div>
               <div className="elearn-gradient p-5 text-white flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center p-1">
+                  <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 shadow-xs">
                     <img
-                      src="/images/Gemini_Generated_Image_t1u4lt1u4lt1u4lt-120x52.png"
-                      alt="ASKME"
-                      className="h-7 w-auto object-contain"
+                      src="/images/askme-ghana-logo.png"
+                      alt="ASKME Ghana"
+                      className="w-full h-full object-cover"
                     />
                   </div>
                   <div>

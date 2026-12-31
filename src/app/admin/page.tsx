@@ -390,9 +390,9 @@ export default function AdminPage() {
           <div className="elearn-gradient p-6 text-white text-center">
             <div className="w-12 h-12 rounded-2xl bg-white p-1.5 mx-auto mb-3 flex items-center justify-center">
               <img
-                src="/images/Gemini_Generated_Image_t1u4lt1u4lt1u4lt-120x52.png"
-                alt="ASKME"
-                className="h-7 w-auto object-contain"
+                src="/images/askme-ghana-logo.png"
+                alt="ASKME Ghana"
+                className="h-10 w-10 rounded-xl object-cover"
               />
             </div>
             <h1 className="text-xl font-extrabold">ASKME Admin Sign In</h1>
