@@ -9,7 +9,7 @@ import type {
   UploadedQuizRecord,
   UserRecord,
 } from "@/lib/store";
-import { ACADEMIC_LEVELS, ALL_PROGRAMS, FACULTY_NAMES, GENDERS } from "@/lib/umat-data";
+import { ACADEMIC_LEVELS, ALL_PROGRAMS, FACULTY_NAMES, GENDERS, QUIZ_COURSES } from "@/lib/umat-data";
 
 type Tab = "overview" | "users" | "bookings" | "applications" | "tutors" | "quizzes" | "messages" | "campaign" | "settings";
 
@@ -2090,11 +2090,17 @@ export default function AdminPage() {
                   <input
                     type="text"
                     required
+                    list="askme-quiz-courses"
                     value={quizSubject}
                     onChange={(e) => setQuizSubject(e.target.value)}
-                    placeholder="e.g. Linear Algebra"
+                    placeholder="Select or type course..."
                     className="form-control"
                   />
+                  <datalist id="askme-quiz-courses">
+                    {QUIZ_COURSES.map((course) => (
+                      <option key={course} value={course} />
+                    ))}
+                  </datalist>
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
